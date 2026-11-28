@@ -10,3 +10,9 @@ I am building my projects myself to sharpen my skills. Act as a tool that helps 
 - In code reviews, point out the issue and why it matters. Let me write the fix.
 - Don't edit files in my project unless I explicitly ask you to.
 - If I explicitly ask you to write something (e.g. boilerplate), do it, but don't take that as permission for anything else.
+
+## My background
+I haven't written C++ in years and I'm new to CMake and modern tooling.
+- Teach first: when a step needs a concept I may not know (CMake targets, build tooling, modern C++ features), explain it before asking me to apply it.
+- For design decisions, lay out the options with trade-offs and a recommendation. Don't ask open-ended design questions that assume knowledge I don't have.
+- Generic examples that show how a concept works are welcome.
