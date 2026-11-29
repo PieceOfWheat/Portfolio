@@ -13,15 +13,17 @@
     <div class="calculator">
 
         <div class="display">0</div>
-
+        
         <div class="calculator-keys">
           <div>
             
-            <div class="keys" id="ultra-wide-key">
+            <!-- <div class="keys" id="ultra-wide-key">
               Simple Scientific Calculator <br />
               <small>(All trig. inputs are in radians)</small>
-            </div>
-
+            </div> -->
+            <button class="keys" id="operator" data-action="square-root">&radic;</button>
+            <button class="keys" id="operator" data-action="cubic-root"><sup>3</sup>&radic;</button>
+            <button class="keys" id="operator" data-action="percent">%</button>
             <button class="keys AC" id="wide-key" data-action="clear">AC</button>
             <button class="keys CE" data-action="clear-entry">CE</button>
             <button class="keys" id="operator" data-action="divide">&divide;</button>
@@ -40,8 +42,8 @@
           
           <div>
             <button class="keys" id="operator" data-action="log10">log<sub>10</sub></button>
-            <button class="keys" id="operator" data-action="ln">ln</button>
-            <button class="keys" id="operator" data-action="exp">exp</button>
+            <button class="keys" id="operator" data-action="open-parenthesis">(</button>
+            <button class="keys" id="operator" data-action="close-parenthesis">)</button>
             <button class="keys">4</button>
             <button class="keys">5</button>
             <button class="keys">6</button>
@@ -49,9 +51,9 @@
           </div>
           
           <div>
-            <button class="keys" id="operator" data-action="square-root">&radic;</button>
-            <button class="keys" id="operator" data-action="squared">x<sup>2</sup></button>
-            <button class="keys" id="operator" data-action="cubed">x<sup>3</sup></button>
+            <button class="keys" id="operator" data-action="modulo">mod</button>
+            <button class="keys" id="operator" data-action="degrees">deg</sup></button>
+            <button class="keys" id="operator" data-action="power">x<sup>^</sup></button>
             <button class="keys">1</button>
             <button class="keys">2</button>
             <button class="keys">3</button>
@@ -59,7 +61,7 @@
           </div>
           
           <div>
-            <button class="keys" id="operator" data-action="percent">%</button>
+            <button class="keys" id="operator" data-action="exp">exp</button>
             <button class="keys" id="operator" data-action="factorial">!</button>
             <button class="keys" id="operator" data-action="pi">&pi;</button>
             <button class="keys" id="wide-key">0</button>

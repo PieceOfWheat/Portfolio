@@ -10,374 +10,427 @@ keys.addEventListener(
 
       if (element.target.matches('button')) {
         const key = element.target;
-        const previousKeyType = calculator.dataset.previousKeyType;
         const action = key.dataset.action;
         const keyContent = key.textContent;
         const displayNum = display.textContent;
 
-        // Auxilary functions
-        function clearCalculator() {
-          calculator.dataset.firstValue = undefined;
-          calculator.dataset.modValue = undefined;
-          calculator.dataset.operator = undefined;
-          display.textContent = '0';
-          isClean = true;
-          isNegative = false;
-          calculator.dataset.previousKeyType = 'clear';
-        }
+        if (!action) {  // Number was pushed.
 
-        // check if its a NUMBER key.
-        if (!action) {
-          console.log('');
-          console.log('NUMBER key was pressed');
-          if (previousKeyType === 'calculate') {
-            clearCalculator();
-          }
+          if (calculator.dataset.previousKeyType === 'calculate')
+            calculator.dataset.previousKeyType = 'clear';
 
+          addToDisplay(keyContent);
           calculator.dataset.previousKeyType = 'number';
 
-          if (display.textContent === '0' ||
-              previousKeyType === 'operator' && isNegative == false) {
-            display.textContent = keyContent;
+        } else {  // operator or function
 
-          } else {
-            display.textContent = displayNum + keyContent;
-            isNegative = false;
-          }
+          switch (action) {
+            case 'clear':
+              display.textContent = '0';
+              calculator.dataset.previousKeyType = 'clear';
+              break;
 
-        } else {
-          console.log('');
-          console.log('NON-NUMBER key was pressed');
+            case 'clear-entry':
+              if (calculator.dataset.previousKeyType === 'calculate') {
+                display.textContent = '0';
+                calculator.dataset.previousKeyType = 'clear';
 
-          // check for clear key.
-          if (action === 'clear') {
-            clearCalculator();
-            console.log('Calculator was cleared.')
-          }
+              } else
 
-          // check if key press is valid.
-          else if ((!previousKeyType || previousKeyType === 'clear' ||
-                    previousKeyType === 'operator') &&
-                   (action !== 'subtract' && action !== 'sin' &&
-                    action !== 'cos' && action !== 'tan')) {
-            document.activeElement.blur();
-
-            // check which key was pressed.
-          } else {
-            // check for negative number initial input.
-            if ((!previousKeyType || previousKeyType === 'clear') &&
-                action === 'subtract') {
-              isNegative = true;
-              display.textContent = '-';
-            }
-
-            // Operator (+ - * /)
-            if (action === 'add' || action === 'subtract' ||
-                action === 'multiply' || action === 'divide') {
-              var firstValue = calculator.dataset.firstValue;
-              const lastOperator = calculator.dataset.operator;
-              console.log(lastOperator)
-
-                  if (firstValue && !isClean &&
-                      (previousKeyType !== 'operator' ||
-                       lastOperator === 'sin' || lastOperator === 'cos' ||
-                       lastOperator === 'tan') &&
-                      previousKeyType !== 'calculate' &&
-                      previousKeyType !== 'clear') {
-                const secondValue = displayNum;
-                firstValue = calculate(firstValue, action, secondValue);
-                display.textContent = firstValue;
-                calculator.dataset.firstValue = firstValue;
-              }
-              else {
-                calculator.dataset.firstValue = displayNum;
-              }
-
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'operator';
-              isClean = false;
-
-            }
-
-            // Decimal
-            else if (action === 'decimal-point') {
-              calculator.dataset.previousKeyType = 'decimal';
-
-              if (!displayNum.includes('.'))
-                display.textContent = displayNum + '.';
-              else if (previousKeyType === 'operator')
-                display.textContent = '0.';
-
-            }
-
-            // Sin
-            else if (action === 'sin') {
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.sin(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // Cos
-            else if (action === 'cos') {
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.cos(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // Tan
-            else if (action === 'tan') {
-              console.log('TAN was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.tan(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // log10
-            else if (action === 'log10') {
-              console.log('LOG10 was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.log10(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-
-            // ln
-            else if (action === 'ln') {
-              console.log('ln was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.log(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // exp
-            else if (action === 'exp') {
-              console.log('EXP was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.exp(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // square-root
-            else if (action === 'square-root') {
-              console.log('SQRT was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.sqrt(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // squared
-            else if (action === 'squared') {
-              console.log('SQRD was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.pow(parseFloat(display.textContent), 2);
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // cubed
-            else if (action === 'cubed') {
-              console.log('CUBED was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.pow(parseFloat(display.textContent), 3);
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // percent
-            else if (action === 'percent') {
-              console.log('PERCENT was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  parseFloat(display.textContent) / 100;
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // factorial
-            else if (action === 'factorial') {
-              console.log('FACTORIAL was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  factorial(parseFloat(display.textContent));
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // pi
-            else if (action === 'pi') {
-              console.log('PI was pressed');
-              var firstValue;
-              calculator.dataset.firstValue = firstValue =
-                  Math.PI * parseFloat(display.textContent);
-              display.textContent = round(firstValue);
-
-              document.activeElement.blur();
-              calculator.dataset.operator = action;
-              calculator.dataset.previousKeyType = 'calculate';
-
-            }
-
-            // Clear
-            else if (action === 'clear-entry') {
-              if (previousKeyType === 'calculate') {
-                clearCalculator();
-
+              if (display.textContent.length > 1) {
+                display.textContent = displayNum.slice(0, -1);
+                
               } else {
                 display.textContent = '0';
-                calculator.dataset.previousKeyType = 'clear-entry';
+                calculator.dataset.previousKeyType = 'clear';
               }
+              
+              break;
+              
+              case 'divide':
+                addToDisplay('/');
+                calculator.dataset.previousKeyType = 'operator';
+                break;
+                
+                case 'multiply':
+              addToDisplay('*');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
+              
+              case 'subtract':
+                addToDisplay('-');
+                calculator.dataset.previousKeyType = 'operator';
+                break;
+                
+                case 'add':
+                  addToDisplay('+');
+                  calculator.dataset.previousKeyType = 'operator';
+                  break;
+                  
+                  case 'decimal-point':
+              addToDisplay('.');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
+  
+              case 'square-root':
+                addToDisplay('sqrt(');
+                calculator.dataset.previousKeyType = 'operator';
+                break;
+  
+              case 'cubic-root':
+                addToDisplay('cbrt(');
+                calculator.dataset.previousKeyType = 'operator';
+                break;
+              
+              case 'percent':
+                addToDisplay('%');
+                calculator.dataset.previousKeyType = 'operator';
+                break;
 
-            }
+            case 'sin':
+              addToDisplay('sin(');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
 
-            // Calculate
-            else if (action === 'calculate') {
-              console.log('Calculate key was pressed.')
+            case 'cos':
+              addToDisplay('cos(');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
 
-                  let firstValue = calculator.dataset.firstValue;
-              let secondValue = displayNum;
-              const operator = calculator.dataset.operator;
+            case 'tan':
+              addToDisplay('tan(');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
 
-              if (previousKeyType === 'operator') {
-                display.textContent = firstValue;
+            case 'log10':
+              addToDisplay('log(');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
 
-              } else if (previousKeyType === 'calculate') {
-                firstValue = displayNum;
-                secondValue = calculator.dataset.modValue;
-                display.textContent =
-                    calculate(firstValue, operator, secondValue);
+            case 'open-parenthesis':
+              addToDisplay('(');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
 
-              } else if (isNegative) {
-                display.textContent = displayNum;
+            case 'close-parenthesis':
+              addToDisplay(')');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
 
-              } else {
-                if (firstValue)
-                  display.textContent =
-                      calculate(firstValue, operator, secondValue);
-                else
-                  display.textContent = displayNum;
-              }
+            case 'modulo':
+              addToDisplay('mod');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
 
+            case 'degrees':
+              addToDisplay('deg(');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
+
+            case 'power':
+              addToDisplay('^');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
+
+            case 'exp':
+              addToDisplay('exp(');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
+
+            case 'factorial':
+              addToDisplay('!');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
+
+            case 'pi':
+              addToDisplay('\u03C0');
+              calculator.dataset.previousKeyType = 'operator';
+              break;
+
+            case 'calculate':
+              // Example usage:
+              //  "1+2*3-4/5^6 = 6.999744"
+              //  "((((1+2)*3)-4)/5)^6 = 1"
+              //  "(1/999 999 999.999)×999 999 999.999"
+              //  "sin(DEG(180))-cos(2pi)' = -1
+              //  "1-(1^-26)"
+              //  "-1*-1"
+
+              let factor = Math.pow(10, 10);
+              display.textContent = Math.round(calculate() * factor) / factor;
               calculator.dataset.previousKeyType = 'calculate';
-              calculator.dataset.modValue = secondValue;
-            }
+              break;
+          }
+        }
+
+
+        // helper function.
+        function addToDisplay(str) {
+          if (display.textContent.length < 30) {
+            if (calculator.dataset.previousKeyType === 'clear' ||
+                !calculator.dataset.previousKeyType)
+              display.textContent = str;
+            else
+              display.textContent += str;
           }
         }
       }
-
     })
 
+    // Global variable to hold the input expression
+    let displayValue = '';
 
-    // Auxilliary functions
-    function calculate(value1 = 0, operator, value2 = 0) {
-
-      // preprocessing
-      n1 = parseFloat(value1);
-      n2 = parseFloat(value2);
-
-      // calculation
-      switch (operator) {
-        case 'add':
-          return round(n1 + n2);
-          break;
-
-        case 'subtract':
-          return round(n1 - n2);
-          break;
-
-        case 'multiply':
-          console.log(round(n1 * n2));
-          return round(n1 * n2);
-          break;
-
-        case 'divide':
-          return round(n1 / n2);
-          break;
-
-        default:
-          return n1;
-      }
-
-    }
-
-function round(x) {
-
-  const factor = Math.pow(10, 10);
-  return Math.round(x * factor) / factor;
-
+// Append a value to the display
+function append(value) {
+  displayValue += value;
 }
 
-function factorial(x) {
+// Clear the display
+function clearDisplay() {
+  displayValue = '';
+}
+
+// Delete the last character
+function deleteLast() {
+  displayValue = displayValue.slice(0, -1);
+}
+
+// Evaluate the expression without using eval()
+function calculate() {
+  try {
+    const tokens = tokenize(display.textContent);
+    const postfix = infixToPostfix(tokens);
+    const result = evaluatePostfix(postfix);
+    return result.toString();
+  } catch (error) {
+    return 'Error';
+  }
+}
+
+// Tokenize the input expression
+function tokenize(expression) {
+  const regex = /(\d+(\.\d+)?|[+\-*/^()!'\u03C0'%]|sin|cos|tan|log|sqrt|cbrt|exp|deg|mod)/g;
+  const tokens = expression.match(regex);
+
+  if (tokens) {
+    const processedTokens = [];
+    tokens.forEach((token, i) => {
+
+      if (  // negative numbers
+          token === '-' &&
+          (i === 0 || tokens[i - 1] === '(' || isOperator(tokens[i - 1]))) {
+        // Negative sign followed by a number
+        processedTokens.push('-' + tokens[i + 1]);
+        tokens.splice(i + 1, 1);  // Skip the next token since it's merged
+
+      } else {
+        processedTokens.push(token);
+      }
+    });
+    return processedTokens;
+  }
+  return [];
+}
+
+// Convert infix to postfix using Shunting Yard Algorithm
+function infixToPostfix(tokens) {
+  const precedence = {
+    '+': 1,
+    '-': 1,
+    '*': 2,
+    '/': 2,
+    '^': 3,
+    '%': 3,
+    mod: 3,
+    sin: 4,
+    cos: 4,
+    tan: 4,
+    log: 4,
+    sqrt: 4,
+    cbrt: 4,
+    exp: 4,
+    deg: 4,
+    '!': 4,
+    '\u03C0': 5,
+  };
+  const associativity = {
+    '+': 'L',
+    '-': 'L',
+    '*': 'L',
+    '/': 'L',
+    '^': 'R',
+  };
+  const output = [];
+  const operators = [];
+
+  tokens.forEach(token => {
+    if (!isNaN(token)) {
+      // token is a number.
+
+      output.push(parseFloat(token));
+
+    } else if (token === '(') {
+      operators.push(token);
+
+    } else if (token === ')') {
+      // Pop operators to the output until '(' is found
+      while (operators.length && operators[operators.length - 1] !== '(') {
+        output.push(operators.pop());
+      }
+      operators.pop();  // Remove '('
+
+    } else {
+      // token is an operator or function
+
+      while (
+          operators.length && operators[operators.length - 1] !== '(' &&
+          (precedence[operators[operators.length - 1]] > precedence[token] ||
+           (precedence[operators[operators.length - 1]] === precedence[token] &&
+            associativity[token] === 'L'))) {
+        output.push(operators.pop());
+      }
+      operators.push(token);
+    }
+  });
+
+  // Pop any remaining operators to the output
+  while (operators.length) {
+    output.push(operators.pop());
+  }
+
+  return output;
+}
+
+// Evaluate postfix expression
+function evaluatePostfix(postfix) {
+  const stack = [];
+
+  postfix.forEach(token => {
+
+    if (typeof token === 'number') {
+      stack.push(token);
+    } else {
+      if (isOperator(token)) {
+        const b = stack.pop();
+        const a = stack.pop();
+
+        switch (token) {
+          case '+':
+            stack.push(a + b);
+            break;
+
+          case '-':
+            stack.push(a - b);
+            break;
+
+          case '*':
+            stack.push(a * b);
+            break;
+
+          case '/':
+            stack.push(a / b);
+            break;
+
+          case '^':
+            stack.push(Math.pow(a, b));
+            break;
+
+          case 'mod':
+            stack.push(a % b);
+            break;
+        }
+
+      } else if (['sin', 'cos', 'tan', 'log', 'sqrt', 'cbrt', 'exp', '!', '\u03C0', 'deg', '%']
+                     .includes(token)) {
+        const a = stack.pop();
+
+        switch (token) {
+          case 'deg':
+            stack.push((a / 180) * Math.PI);
+            break;
+          
+          case 'sin':
+            stack.push(Math.sin(a));
+            break;
+
+          case 'cos':
+            stack.push(Math.cos(a));
+            break;
+
+          case 'tan':
+            stack.push(Math.tan(a));
+            break;
+
+          case 'log':
+            stack.push(Math.log10(a));
+            break;
+
+          case 'sqrt':
+            stack.push(Math.sqrt(a));
+            break;
+
+          case 'cbrt':
+            stack.push(Math.cbrt(a));
+            break;
+
+          case 'exp':
+            stack.push(Math.exp(a));
+            break;
+
+          case '!':
+            stack.push(factorial(a));
+            break;
+
+          case '%':
+            stack.push((a)/100);
+            break;
+
+          case '\u03C0':
+            if (a) {
+              stack.push(a * Math.PI)
+            } else {
+              stack.push(Math.PI)
+            }
+            break;
+        }
+      }
+    }
+
+  });
+
+  return stack[0];
+}
+
+// --------------------------- Helper Functions -----------------------------
+function isOperator(token) {
+  return ['+', '-', '*', '/', '^', 'mod'].includes(token);
+}
+
+function factorial(n) {
+  if (n < 0) return NaN;  // Factorial of negative numbers is undefined
+  if (n === 0 || n === 1) return 1;
+
   let result = 1;
-  for (let i = 1; i <= x; i++) {
+  for (let i = 2; i <= n; i++) {
     result *= i;
   }
+
   return result;
 }
 
 
-/* edge cases:
-  - After pressing calculate, and then pressing only 1 number, following by
-  calculate again,
-    the answer show's NaN instead of the first value. (previous key !== operator
-  || undifined)
+/* ------------------ Shunting Yard Algorithm Psuedocode ---------------------
+- While there are tokens to be read:
+-  Read a token
+-  If it's a number add it to queue
+-  If it's an operator
+-    While there's an operator on the top of the stack with greater precedence:
+-      Pop operators from the stack onto the output queue
+-    Push the current operator onto the stack
+-  If it's a left bracket push it onto the stack
+-  If it's a right bracket
+-    While there's not a left bracket at the top of the stack:
+-      Pop operators from the stack onto the output queue.
+-    Pop the left bracket from the stack and discard it
+- While there are operators on the stack, pop them to the queue
 */
