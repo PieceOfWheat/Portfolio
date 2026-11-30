@@ -25,3 +25,20 @@ endif()
 
 add_subdirectory(src/core)
 add_subdirectory(src/headless)
+
+option(ECOSIM_BUILD_TESTS "Build the unit tests" ON)
+
+if(ECOSIM_BUILD_TESTS)
+    include(FetchContent)
+    FetchContent_Declare(
+        Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG        v3.16.1
+        GIT_SHALLOW    TRUE
+        SYSTEM
+    )
+    FetchContent_MakeAvailable(Catch2)
+
+    enable_testing()
+    add_subdirectory(tests)
+endif()
