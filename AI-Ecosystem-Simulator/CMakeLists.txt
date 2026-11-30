@@ -5,5 +5,23 @@ project(AI_Ecosystem_Simulator
         LANGUAGES CXX
 )
 
+# Create compiler flags
+add_library(ecosim_warnings INTERFACE)
+
+if (MSVC)
+    target_compile_options(ecosim_warnings INTERFACE 
+        /W4     # High level warning
+        /WX     # treat warnings as errors
+    )
+else()
+    target_compile_options(ecosim_warnings INTERFACE 
+        -Wall 
+        -Wextra 
+        -Wpedantic      # ^ standard "real" warnings
+        -Wshadow        # a local variable shadows another local variable
+        -Werror         # treat warnings as errors
+    )       
+endif()
+
 add_subdirectory(src/core)
 add_subdirectory(src/headless)
