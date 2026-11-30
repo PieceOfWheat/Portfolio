@@ -1,6 +1,6 @@
 # AI Ecosystem Simulator
 
-[![CI](https://github.com/PieceOfWheat/AI-Ecosystem/actions/workflows/ci.yml/badge.svg)](https://github.com/PieceOfWheat/AI-Ecosystem/actions/workflows/ci.yml)
+[![CI](https://github.com/PieceOfWheat/Portfolio/actions/workflows/ai-ecosystem.yml/badge.svg)](https://github.com/PieceOfWheat/Portfolio/actions/workflows/ai-ecosystem.yml)
 
 This simulation is a procedurally generated 2D world where creatures from competing AI "tribes" (state machine, neural network, etc.) live in the same open world. The idea is to see how different tribes live, grow, evolve, and interact with each other and the world it lives in. This project is written in C++20.
 

@@ -1,9 +1,19 @@
-name: CI
+name: AI Ecosystem Simulator CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
+    paths:
+      - "AI-Ecosystem-Simulator/**"
+      - ".github/workflows/ai-ecosystem.yml"
   pull_request:
+    paths:
+      - "AI-Ecosystem-Simulator/**"
+      - ".github/workflows/ai-ecosystem.yml"
+
+defaults:
+  run:
+    working-directory: AI-Ecosystem-Simulator
 
 jobs:
   build-and-test:
