@@ -3,7 +3,6 @@
 #include <exception>
 #include <iostream>
 
-
 int main()
 {
     try
