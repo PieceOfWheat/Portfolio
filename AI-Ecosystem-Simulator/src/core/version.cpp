@@ -1,4 +1,5 @@
 #include "ecosim/version.hpp"
+#include <string_view>
 
 namespace ecosim
 {
