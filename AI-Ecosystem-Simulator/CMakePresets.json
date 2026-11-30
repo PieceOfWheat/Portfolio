@@ -46,6 +46,15 @@
     "displayName": "Clang Debug",
     "inherits": "linux-base",
     "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++", "CMAKE_BUILD_TYPE": "Debug" }
+  },
+  {
+    "name": "clang-asan",
+    "displayName": "Clang ASan + UBSan",
+    "inherits": "clang-debug",
+    "cacheVariables": {
+      "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all",
+      "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+    }
   }
   ],
 
@@ -57,7 +66,9 @@
     { "name": "gcc-debug",
       "configurePreset": "gcc-debug" },
     { "name": "clang-debug",
-      "configurePreset": "clang-debug" }
+      "configurePreset": "clang-debug" },
+    { "name": "clang-asan",
+      "configurePreset": "clang-asan" }
   ],
 
   "testPresets": [
@@ -76,7 +87,14 @@
     { "name": "clang-debug",
       "configurePreset": "clang-debug",
       "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "clang-asan",
+      "configurePreset": "clang-asan",
+      "output": { "outputOnFailure": true },
+      "environment": { "UBSAN_OPTIONS": "print_stacktrace=1" }
     }
   ]
+
 }
 

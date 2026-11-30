@@ -19,6 +19,8 @@ jobs:
             preset: gcc-debug
           - os: ubuntu-26.04
             preset: clang-debug
+          - os: ubuntu-26.04
+            preset: clang-asan
 
     steps:
       - uses: actions/checkout@v7

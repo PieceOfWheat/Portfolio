@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/PieceOfWheat/AI-Ecosystem/actions/workflows/ci.yml/badge.svg)](https://github.com/PieceOfWheat/AI-Ecosystem/actions/workflows/ci.yml)
 
-This simulation is a procedurally generated 2D world where creatures from competing AI "tribes" (state machine, neural network, etc.) live in the same open world. The idea is to see how different tribes live, grow, evolve, and interact with eachother and the world its living in. This project is written in C++20.
+This simulation is a procedurally generated 2D world where creatures from competing AI "tribes" (state machine, neural network, etc.) live in the same open world. The idea is to see how different tribes live, grow, evolve, and interact with each other and the world it lives in. This project is written in C++20.
 
-The focus is the architecture rather than the graphics: the world is to be implemented in a naive OOP way, later a data-oriented approach will be considered aswell.
+The focus is the architecture rather than the graphics: the world is to be implemented in a naive OOP way, later a data-oriented approach will be considered as well.
 
 > **Status:** early development, Phase 1 (foundations). See [ROADMAP.md](ROADMAP.md).
 
