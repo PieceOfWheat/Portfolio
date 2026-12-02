@@ -1,5 +1,7 @@
 add_library(ecosim_core STATIC
     version.cpp
+    rng.cpp
+    simulation.cpp
 )
 
 target_include_directories(ecosim_core PUBLIC

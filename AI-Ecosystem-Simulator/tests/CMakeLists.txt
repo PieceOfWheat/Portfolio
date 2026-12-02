@@ -1,5 +1,7 @@
 add_executable(ecosim_tests
     version_tests.cpp
+    rng_tests.cpp
+    simulation_tests.cpp
 )
 
 target_link_libraries(ecosim_tests PRIVATE

@@ -38,8 +38,12 @@ class Simulation
      */
     [[nodiscard]] std::uint64_t tick() const noexcept; // simple getter function.
 
-    bool operator==(const Simulation&) const =
-        default; ///< compare two Simulation objects for equality.
+    /**
+     * @brief compare two Simulation objects for equality.
+     * @param other The other Simulation object to compare with.
+     * @return true if the objects are equal, false otherwise.
+     */
+    bool operator==(const Simulation&) const = default;
 
   private:
     Rng rng_;                ///< The random number generator used in the simulation.
