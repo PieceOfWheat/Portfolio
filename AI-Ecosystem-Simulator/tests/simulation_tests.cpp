@@ -18,7 +18,7 @@ TEST_CASE("same seed gives consistent world after 1000 ticks")
 
 TEST_CASE("new simulation starts at tick 0")
 {
-    ecosim::Simulation sim(42);
+    const ecosim::Simulation sim(42);
     REQUIRE(sim.tick() == 0);
 }
 
