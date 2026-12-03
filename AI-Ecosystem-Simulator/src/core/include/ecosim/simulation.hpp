@@ -33,6 +33,11 @@ class Simulation
     void step();
 
     /**
+     * @brief Summarised world state
+     */
+    [[nodiscard]] std::uint64_t check_sum() const noexcept;
+
+    /**
      * @brief Get the current simulation tick.
      * @return The current simulation tick.
      */

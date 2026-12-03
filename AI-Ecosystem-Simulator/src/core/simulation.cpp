@@ -27,4 +27,8 @@ std::uint64_t Simulation::tick() const noexcept
 {
     return tick_;
 }
+
+std::uint64_t Simulation::check_sum() const noexcept
+{
+}
 } // namespace ecosim
