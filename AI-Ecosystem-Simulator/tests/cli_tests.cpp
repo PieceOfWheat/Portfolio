@@ -19,3 +19,19 @@ TEST_CASE("unknown flag is an error")
     const auto result = ecosim::parse_args(args);
     REQUIRE_FALSE(result.errorMessage.empty());
 }
+
+TEST_CASE("invalid seed values are errors")
+{
+    constexpr std::array<std::string_view, 4> badValues{
+        "abc",
+        "12abc",
+        "-1",
+        "99999999999999999999",
+    };
+    for (const std::string_view bad : badValues)
+    {
+        CAPTURE(bad); // prints the value if the check fails
+        const std::array<std::string_view, 2> args{"--seed", bad};
+        REQUIRE_FALSE(ecosim::parse_args(args).errorMessage.empty());
+    }
+}
