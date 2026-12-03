@@ -5,6 +5,8 @@ project(AI_Ecosystem_Simulator
         LANGUAGES CXX
 )
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Warning flags shared by all ecosim targets
